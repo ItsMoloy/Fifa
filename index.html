@@ -1,0 +1,1575 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>FIFA 2026 Penalty Troll Challenge ⚽</title>
+    <style>
+        :root {
+            --primary: #1f2937;
+            --accent: #ef4444;
+            --success: #10b981;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #111827, #1f2937);
+            color: #f3f4f6;
+            margin: 0;
+            padding: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            max-width: 450px;
+            width: 100%;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        h1 { font-size: 1.8rem; margin-bottom: 10px; color: #34d399; }
+        p { color: #9ca3af; font-size: 0.95rem; }
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: 1px solid #4b5563;
+            background: #1f2937;
+            color: white;
+            box-sizing: border-box;
+            font-size: 1rem;
+        }
+        button {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(90deg, #10b981, #059669);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: 0.2s;
+            margin-top: 10px;
+            -webkit-tap-highlight-color: transparent;
+        }
+        button:hover { transform: scale(1.02); }
+        button:active { transform: scale(0.98); }
+        .hidden { display: none; }
+        .game-zone {
+            position: relative;
+            width: 100%;
+            height: 200px;
+            background: #065f46;
+            border: 4px solid white;
+            border-bottom: none;
+            border-radius: 8px 8px 0 0;
+            margin-top: 20px;
+            overflow: hidden;
+        }
+        .goal-post {
+            position: absolute;
+            top: 20px;
+            left: 20%;
+            width: 60%;
+            height: 80px;
+            border: 5px solid white;
+            border-bottom: none;
+        }
+        .keeper {
+            position: absolute;
+            top: 60px;
+            left: 45%;
+            width: 40px;
+            height: 40px;
+            background: #f59e0b;
+            border-radius: 50%;
+            font-size: 20px;
+            line-height: 40px;
+            transition: left 0.2s ease;
+        }
+        .ball-container {
+            position: absolute;
+            bottom: 20px;
+            width: 100%;
+            display: flex;
+            justify-content: space-around;
+            gap: 8px;
+            padding: 0 10px;
+            box-sizing: border-box;
+        }
+        .shoot-btn {
+            flex: 1;
+            padding: 8px 15px;
+            font-size: 0.9rem;
+            background: #3b82f6;
+            min-height: 44px;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+        .meme-box {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 8px;
+        }
+        .troll-card {
+            background: rgba(239, 68, 68, 0.2);
+            border: 1px solid var(--accent);
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            color: #fca5a5;
+        }
+        .share-box {
+            background: #111827;
+            padding: 10px;
+            border-radius: 8px;
+            word-break: break-all;
+            margin-top: 10px;
+            border: 1px dashed #10b981;
+        }
+        .timer-bar {
+            width: 100%;
+            height: 8px;
+            background: #374151;
+            border-radius: 4px;
+            margin-top: 10px;
+            overflow: hidden;
+        }
+        .timer-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #10b981, #34d399);
+            transition: width 0.05s linear;
+        }
+        .score-board {
+            display: flex;
+            justify-content: space-around;
+            background: rgba(0,0,0,0.3);
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+        .score-item {
+            text-align: center;
+        }
+        .score-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #34d399;
+        }
+        .score-label {
+            font-size: 0.8rem;
+            color: #9ca3af;
+        }
+        .round-indicator {
+            font-size: 1.2rem;
+            color: #fbbf24;
+            margin-bottom: 10px;
+        }
+        .ball-animation {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: white;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 10px rgba(255,255,255,0.5);
+        }
+        .power-meter {
+            width: 100%;
+            height: 20px;
+            background: #374151;
+            border-radius: 10px;
+            margin: 10px 0;
+            overflow: hidden;
+            position: relative;
+        }
+        .power-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #10b981, #fbbf24, #ef4444);
+            transition: width 0.02s linear;
+        }
+        .power-zone {
+            position: absolute;
+            top: 0;
+            height: 100%;
+            width: 20%;
+            background: rgba(16, 185, 129, 0.3);
+            border: 2px solid #10b981;
+            box-sizing: border-box;
+        }
+        .shot-type {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin: 10px 0;
+        }
+        .shot-btn-small {
+            padding: 8px 12px;
+            font-size: 0.85rem;
+            background: #4b5563;
+            border: 2px solid transparent;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+            min-height: 40px;
+        }
+        .shot-btn-small:hover, .shot-btn-small.active {
+            border-color: #10b981;
+            background: #1f2937;
+        }
+        .keeper-reaction {
+            position: absolute;
+            font-size: 2rem;
+            top: 20px;
+            right: 20px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .combo-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 2rem;
+            font-weight: bold;
+            color: #fbbf24;
+            text-shadow: 0 0 20px rgba(251, 191, 36, 0.8);
+            opacity: 0;
+            pointer-events: none;
+        }
+        @keyframes comboPopup {
+            0% { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
+            50% { opacity: 1; transform: translate(-50%, -50%) scale(1.2); }
+            100% { opacity: 0; transform: translate(-50%, -50%) scale(1); }
+        }
+        .combo-show {
+            animation: comboPopup 0.5s ease-out;
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+        .shake {
+            animation: shake 0.2s ease-in-out;
+        }
+        @keyframes celebrate {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+        .celebrate {
+            animation: celebrate 0.3s ease-in-out 2;
+        }
+        
+        @media (max-width: 480px) {
+            body {
+                padding: 5px;
+            }
+            .container {
+                padding: 15px 12px;
+                max-width: 100%;
+                border-radius: 12px;
+            }
+            h1 { font-size: 1.3rem; margin-bottom: 8px; }
+            p { font-size: 0.8rem; margin-bottom: 8px; }
+            input, select, textarea {
+                padding: 12px;
+                font-size: 0.95rem;
+                margin: 8px 0;
+            }
+            button {
+                padding: 14px;
+                font-size: 1rem;
+                margin-top: 8px;
+            }
+            .game-zone {
+                height: 150px;
+                margin-top: 15px;
+                border-width: 3px;
+            }
+            .goal-post {
+                top: 12px;
+                left: 12%;
+                width: 76%;
+                height: 55px;
+                border-width: 4px;
+            }
+            .keeper {
+                top: 45px;
+                left: 45%;
+                width: 32px;
+                height: 32px;
+                font-size: 16px;
+                line-height: 32px;
+            }
+            .ball-animation {
+                width: 14px;
+                height: 14px;
+            }
+            .ball-container {
+                bottom: 15px;
+            }
+            .shoot-btn {
+                padding: 12px 8px;
+                font-size: 0.8rem;
+                min-height: 44px;
+            }
+            .shot-type {
+                gap: 6px;
+                margin: 8px 0;
+            }
+            .shot-btn-small {
+                padding: 8px 10px;
+                font-size: 0.7rem;
+                min-height: 36px;
+            }
+            .score-board {
+                padding: 8px;
+                margin-bottom: 10px;
+            }
+            .score-number {
+                font-size: 1.4rem;
+            }
+            .score-label {
+                font-size: 0.65rem;
+            }
+            .round-indicator {
+                font-size: 0.95rem;
+                margin-bottom: 8px;
+            }
+            .meme-box {
+                font-size: 0.95rem;
+                padding: 10px;
+                margin-top: 10px;
+            }
+            .troll-card {
+                padding: 10px;
+                font-size: 0.85rem;
+                margin-bottom: 10px;
+            }
+            .power-meter {
+                height: 16px;
+            }
+            .timer-bar {
+                height: 6px;
+            }
+            .keeper-reaction {
+                font-size: 1.5rem;
+                top: 10px;
+                right: 10px;
+            }
+            .combo-text {
+                font-size: 1.5rem;
+            }
+        }
+        
+        @media (max-width: 480px) and (orientation: landscape) {
+            .container {
+                padding: 10px;
+                max-height: 95vh;
+                overflow-y: auto;
+            }
+            .game-zone {
+                height: 100px;
+                margin-top: 8px;
+            }
+            .goal-post {
+                top: 8px;
+                height: 40px;
+            }
+            .keeper {
+                top: 30px;
+                width: 28px;
+                height: 28px;
+                font-size: 14px;
+                line-height: 28px;
+            }
+            .ball-container {
+                bottom: 8px;
+            }
+            .shoot-btn {
+                padding: 6px 8px;
+                font-size: 0.75rem;
+                min-height: 36px;
+            }
+            h1 { font-size: 1.1rem; }
+            p { font-size: 0.75rem; }
+            .score-board {
+                padding: 5px;
+                margin-bottom: 5px;
+            }
+            .score-number {
+                font-size: 1.2rem;
+            }
+        }
+        
+        .difficulty-selector {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            margin: 10px 0;
+        }
+        .diff-btn {
+            padding: 8px 12px;
+            font-size: 0.8rem;
+            background: #4b5563;
+            border: 2px solid transparent;
+            border-radius: 6px;
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .diff-btn.active {
+            border-color: #10b981;
+            background: #1f2937;
+        }
+        .diff-btn.easy.active { border-color: #10b981; }
+        .diff-btn.medium.active { border-color: #fbbf24; }
+        .diff-btn.hard.active { border-color: #ef4444; }
+        .diff-btn.insane.active { border-color: #8b5cf6; }
+        
+        .streak-display {
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            color: #1f2937;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            display: inline-block;
+            margin: 5px 0;
+            font-size: 0.9rem;
+        }
+        
+        .achievement-popup {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: linear-gradient(135deg, #8b5cf6, #6366f1);
+            padding: 20px 30px;
+            border-radius: 15px;
+            text-align: center;
+            z-index: 1000;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+            display: none;
+        }
+        .achievement-popup.show {
+            display: block;
+            animation: achievementPop 0.5s ease-out;
+        }
+        @keyframes achievementPop {
+            0% { transform: translate(-50%, -50%) scale(0); }
+            50% { transform: translate(-50%, -50%) scale(1.1); }
+            100% { transform: translate(-50%, -50%) scale(1); }
+        }
+        .achievement-icon {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+        .achievement-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: white;
+            margin-bottom: 5px;
+        }
+        .achievement-desc {
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.9);
+        }
+        
+        .stats-panel {
+            background: rgba(0,0,0,0.3);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            text-align: left;
+        }
+        .stats-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 5px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .stats-row:last-child {
+            border-bottom: none;
+        }
+        .stats-label {
+            color: #9ca3af;
+            font-size: 0.85rem;
+        }
+        .stats-value {
+            color: #34d399;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+        
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            pointer-events: none;
+            z-index: 999;
+        }
+        
+        .live-scoreboard {
+            background: rgba(0,0,0,0.4);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        .live-title {
+            color: #fbbf24;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .live-dot {
+            width: 8px;
+            height: 8px;
+            background: #ef4444;
+            border-radius: 50%;
+            animation: pulse 1s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        .score-entry {
+            background: rgba(255,255,255,0.05);
+            padding: 8px 10px;
+            border-radius: 6px;
+            margin-bottom: 5px;
+            font-size: 0.85rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .score-entry.win {
+            border-left: 3px solid #10b981;
+        }
+        .score-entry.lose {
+            border-left: 3px solid #ef4444;
+        }
+        .score-player {
+            color: #f3f4f6;
+        }
+        .score-result {
+            font-weight: bold;
+        }
+        .score-result.win {
+            color: #10b981;
+        }
+        .score-result.lose {
+            color: #ef4444;
+        }
+        .score-time {
+            color: #6b7280;
+            font-size: 0.75rem;
+        }
+        .empty-scores {
+            color: #6b7280;
+            font-size: 0.85rem;
+            text-align: center;
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- PHASE 1: CREATE CHALLENGE -->
+    <div id="create-view">
+        <h1>⚽ বিশ্বকাপ ট্রোল চ্যালেঞ্জ ২০২৬</h1>
+        <p>বন্ধুদের পেনাল্টি চ্যালেঞ্জ পাঠান এবং গোল মিস করলেই চরম ট্রোল করুন!</p>
+        
+        <div class="stats-panel" id="player-stats" style="display:none;">
+            <div class="stats-row">
+                <span class="stats-label">🏆 মোট জয়</span>
+                <span class="stats-value" id="stat-wins">0</span>
+            </div>
+            <div class="stats-row">
+                <span class="stats-label">🔥 সেরা স্ট্রিক</span>
+                <span class="stats-value" id="stat-streak">0</span>
+            </div>
+            <div class="stats-row">
+                <span class="stats-label">⚽ মোট গোল</span>
+                <span class="stats-value" id="stat-goals">0</span>
+            </div>
+            <div class="stats-row">
+                <span class="stats-label">🎯 সঠিকতা</span>
+                <span class="stats-value" id="stat-accuracy">0%</span>
+            </div>
+        </div>
+        
+        <div class="live-scoreboard">
+            <div class="live-title">
+                <span class="live-dot"></span>
+                🔴 লাইভ স্কোরবোর্ড
+            </div>
+            <div id="live-scores-list">
+                <div class="empty-scores">এখনো কেউ খেলেনি...</div>
+            </div>
+        </div>
+        
+        <input type="text" id="senderName" placeholder="আপনার নাম লিখুন" required>
+        
+        <select id="senderTeam">
+            <option value="আর্জেন্টিনা">🇦🇷 আপনার দল: আর্জেন্টিনা</option>
+            <option value="ব্রাজিল">🇧🇷 আপনার দল: ব্রাজিল</option>
+            <option value="জার্মানি">🇩🇪 আপনার দল: জার্মানি</option>
+            <option value="ফ্রান্স">🇫🇷 আপনার দল: ফ্রান্স</option>
+            <option value="পর্তুগাল">🇵🇹 আপনার দল: পর্তুগাল</option>
+        </select>
+
+        <div class="difficulty-selector">
+            <button class="diff-btn easy active" onclick="setDifficulty('easy')">😊 সহজ</button>
+            <button class="diff-btn medium" onclick="setDifficulty('medium')">😐 মাঝারি</button>
+            <button class="diff-btn hard" onclick="setDifficulty('hard')">😈 কঠিন</button>
+            <button class="diff-btn insane" onclick="setDifficulty('insane')">💀 পাগল</button>
+        </div>
+
+        <textarea id="trollMsg" rows="2" placeholder="বন্ধু গোল মিস করলে কী ট্রোল মেসেজ দেখাবে? (যেমন: তুই তো পচা আলু!)"></textarea>
+        
+        <button onclick="generateLink()">👉 ট্রোল লিংক তৈরি করুন</button>
+        
+        <div id="link-result" class="hidden">
+            <p style="color: #34d399; margin-top:15px;">আপনার লিংক রেডি! কপি করে বন্ধুদের মেসেঞ্জারে পাঠান:</p>
+            <div class="share-box" id="shareUrl"></div>
+            <button onclick="copyLink()" style="background: #3b82f6;">📋 লিংক কপি করুন</button>
+        </div>
+    </div>
+
+    <!-- PHASE 2: PLAY CHALLENGE -->
+    <div id="play-view" class="hidden">
+        <div class="troll-card" id="challenge-text"></div>
+        
+        <!-- Player Name Input -->
+        <div id="player-name-section" style="margin-bottom: 15px;">
+            <input type="text" id="playerNameInput" placeholder="আপনার নাম লিখুন" style="text-align: center;">
+            <button onclick="startPlaying()" style="background: linear-gradient(90deg, #3b82f6, #2563eb);">🎮 খেলা শুরু করুন</button>
+        </div>
+        
+        <!-- Game Area (Hidden until name entered) -->
+        <div id="game-area" class="hidden">
+            <div class="live-scoreboard" style="max-height: 150px;">
+                <div class="live-title">
+                    <span class="live-dot"></span>
+                    🔴 লাইভ স্কোরবোর্ড
+                </div>
+                <div id="live-scores-play-list">
+                    <div class="empty-scores">এখনো কেউ খেলেনি...</div>
+                </div>
+            </div>
+            
+            <div class="streak-display" id="streak-display" style="display:none;">🔥 স্ট্রিক: 0</div>
+        
+        <div class="score-board">
+            <div class="score-item">
+                <div class="score-number" id="player-score">0</div>
+                <div class="score-label">আপনার গোল</div>
+            </div>
+            <div class="score-item">
+                <div class="score-number" id="keeper-score">0</div>
+                <div class="score-label">গোলকিপার সেভ</div>
+            </div>
+        </div>
+        
+        <div class="round-indicator" id="round-text">রাউন্ড ১/৫</div>
+        <div class="round-indicator" id="difficulty-text" style="font-size:0.9rem; color:#9ca3af;">সহজ</div>
+        
+        <h1>পেনাল্টি শট নিন! ⚽</h1>
+        <p>৫ সেকেন্ডের মধ্যে শট মারুন!</p>
+        
+        <div class="timer-bar">
+            <div class="timer-fill" id="timer-fill"></div>
+        </div>
+        
+        <div class="game-zone">
+            <div class="goal-post"></div>
+            <div class="keeper" id="keeper">🧍</div>
+            <div class="ball-animation" id="ball"></div>
+            <div class="keeper-reaction" id="keeper-reaction">😱</div>
+            <div class="combo-text" id="combo-text">COMBO!</div>
+        </div>
+
+        <div class="shot-type" id="shot-type-selector">
+            <button class="shot-btn-small active" onclick="selectShotType('normal')" id="btn-normal">⚽ নরমাল</button>
+            <button class="shot-btn-small" onclick="selectShotType('power')" id="btn-power">🔥 পাওয়ার</button>
+            <button class="shot-btn-small" onclick="selectShotType('curve')" id="btn-curve">🌀 কার্ভ</button>
+        </div>
+
+        <div class="power-meter">
+            <div class="power-fill" id="power-fill"></div>
+            <div class="power-zone" id="power-zone" style="left: 40%;"></div>
+        </div>
+        <p style="font-size: 0.8rem; color: #9ca3af; margin: 5px 0;">পাওয়ার জোনে ক্লিক করুন পারফেক্ট শটের জন্য!</p>
+
+        <div class="ball-container" id="controls">
+            <button class="shoot-btn" onclick="shoot('left')">⬅️ বামে মারুন</button>
+            <button class="shoot-btn" onclick="shoot('center')">⬆️ সোজা মারুন</button>
+            <button class="shoot-btn" onclick="shoot('right')">➡️ ডানে মারুন</button>
+        </div>
+
+        <div id="result-box" class="meme-box hidden"></div>
+        <div id="final-result" class="hidden">
+            <div class="meme-box" id="final-meme"></div>
+            <button onclick="shareResult()" style="background: #3b82f6; margin-top:10px;">📱 রেজাল্ট শেয়ার করুন</button>
+        </div>
+        <button id="remake-btn" class="hidden" onclick="window.location.search=''" style="background: #4b5563;">🔄 নিজের জন্য চ্যালেঞ্জ লিংক বানান</button>
+        </div>
+    </div>
+    
+    <!-- Creator Image -->
+    <div style="text-align: center; margin-top: 20px; padding-bottom: 10px;">
+        <img src="img.png" alt="Game Creator" style="width: 60px; height: 60px; border-radius: 50%; border: 2px solid #10b981; object-fit: cover;">
+        <p style="font-size: 0.75rem; color: #6b7280; margin-top: 5px;">Game Creator</p>
+    </div>
+</div>
+
+<!-- Achievement Popup -->
+<div class="achievement-popup" id="achievement-popup">
+    <div class="achievement-icon" id="achievement-icon">🏆</div>
+    <div class="achievement-title" id="achievement-title">Achievement Unlocked!</div>
+    <div class="achievement-desc" id="achievement-desc">Description here</div>
+</div>
+
+<script>
+    // URL থেকে ডেটা রিড করা
+    const urlParams = new URLSearchParams(window.location.search);
+    const sender = urlParams.get('from');
+    const team = urlParams.get('team');
+    const msg = urlParams.get('msg');
+    const difficultyParam = urlParams.get('difficulty');
+
+    // গেম স্টেট
+    let currentRound = 1;
+    const totalRounds = 5;
+    let playerScore = 0;
+    let keeperScore = 0;
+    let timerInterval = null;
+    let powerInterval = null;
+    let timeLeft = 5;
+    let gameActive = false;
+    let selectedShotType = 'normal';
+    let powerLevel = 0;
+    let powerDirection = 1;
+    let comboCount = 0;
+    let keeperPattern = [];
+    let currentDifficulty = 'easy';
+    let currentStreak = 0;
+    let totalGoals = 0;
+    let totalShots = 0;
+    let totalWins = 0;
+    let bestStreak = 0;
+    let currentPlayerName = '';
+    let currentPlayerTeam = '';
+
+    // ডিফিকাল্টি সেটিংস
+    const difficultySettings = {
+        easy: { keeperPrediction: 0.2, powerShotBonus: 0.8, curveShotBonus: 0.7, timerBonus: 0 },
+        medium: { keeperPrediction: 0.4, powerShotBonus: 0.6, curveShotBonus: 0.5, timerBonus: 0 },
+        hard: { keeperPrediction: 0.6, powerShotBonus: 0.4, curveShotBonus: 0.3, timerBonus: 1 },
+        insane: { keeperPrediction: 0.8, powerShotBonus: 0.2, curveShotBonus: 0.15, timerBonus: 2 }
+    };
+
+    // অ্যাচিভমেন্ট সিস্টেম
+    const achievements = {
+        firstGoal: { icon: '⚽', title: 'প্রথম গোল!', desc: 'তোমার প্রথম গোল!', unlocked: false },
+        streak3: { icon: '🔥', title: '৩ গোল স্ট্রিক!', desc: 'টানা ৩ গোল!', unlocked: false },
+        streak5: { icon: '💥', title: '৫ গোল স্ট্রিক!', desc: 'টানা ৫ গোল! দারুণ!', unlocked: false },
+        perfectGame: { icon: '🏆', title: 'পারফেক্ট গেম!', desc: '৫/৫ গোল! অসাধারণ!', unlocked: false },
+        powerMaster: { icon: '💪', title: 'পাওয়ার মাস্টার!', desc: '৫টি পাওয়ার শট গোল!', unlocked: false },
+        curveKing: { icon: '🌀', title: 'কার্ভ কিং!', desc: '৫টি কার্ভ শট গোল!', unlocked: false },
+        hardModeWin: { icon: '😈', title: 'কঠিন মোড জয়!', desc: 'কঠিন মোডে জয়!', unlocked: false },
+        insaneModeWin: { icon: '💀', title: 'পাগল মোড জয়!', desc: 'পাগল মোডে জয়! তুমি কিং!', unlocked: false }
+    };
+
+    let powerShotGoals = 0;
+    let curveShotGoals = 0;
+
+    // লোকাল স্টোরেজ থেকে স্ট্যাটস লোড
+    function loadStats() {
+        const stats = JSON.parse(localStorage.getItem('fifaPenaltyStats') || '{}');
+        totalWins = stats.totalWins || 0;
+        bestStreak = stats.bestStreak || 0;
+        totalGoals = stats.totalGoals || 0;
+        totalShots = stats.totalShots || 0;
+        powerShotGoals = stats.powerShotGoals || 0;
+        curveShotGoals = stats.curveShotGoals || 0;
+        
+        // প্লেয়ার নাম লোড
+        currentPlayerName = localStorage.getItem('fifaPlayerName') || '';
+        currentPlayerTeam = localStorage.getItem('fifaPlayerTeam') || '';
+        
+        // অ্যাচিভমেন্ট লোড
+        const savedAchievements = JSON.parse(localStorage.getItem('fifaAchievements') || '{}');
+        for(let key in savedAchievements) {
+            if(achievements[key]) {
+                achievements[key].unlocked = savedAchievements[key];
+            }
+        }
+        
+        updateStatsDisplay();
+    }
+
+    // স্ট্যাটস সেভ
+    function saveStats() {
+        const stats = {
+            totalWins,
+            bestStreak,
+            totalGoals,
+            totalShots,
+            powerShotGoals,
+            curveShotGoals
+        };
+        localStorage.setItem('fifaPenaltyStats', JSON.stringify(stats));
+        
+        const achievementData = {};
+        for(let key in achievements) {
+            achievementData[key] = achievements[key].unlocked;
+        }
+        localStorage.setItem('fifaAchievements', JSON.stringify(achievementData));
+    }
+
+    // স্ট্যাটস ডিসপ্লে আপডেট
+    function updateStatsDisplay() {
+        document.getElementById('stat-wins').innerText = totalWins;
+        document.getElementById('stat-streak').innerText = bestStreak;
+        document.getElementById('stat-goals').innerText = totalGoals;
+        const accuracy = totalShots > 0 ? Math.round((totalGoals / totalShots) * 100) : 0;
+        document.getElementById('stat-accuracy').innerText = accuracy + '%';
+    }
+
+    // অ্যাচিভমেন্ট আনলক
+    function unlockAchievement(key) {
+        if(!achievements[key] || achievements[key].unlocked) return;
+        
+        achievements[key].unlocked = true;
+        showAchievementPopup(achievements[key]);
+        saveStats();
+    }
+
+    // অ্যাচিভমেন্ট পপআপ দেখানো
+    function showAchievementPopup(achievement) {
+        const popup = document.getElementById('achievement-popup');
+        document.getElementById('achievement-icon').innerText = achievement.icon;
+        document.getElementById('achievement-title').innerText = achievement.title;
+        document.getElementById('achievement-desc').innerText = achievement.desc;
+        
+        popup.classList.add('show');
+        
+        // সাউন্ড ইফেক্ট
+        playAchievementSound();
+        
+        setTimeout(() => {
+            popup.classList.remove('show');
+        }, 3000);
+    }
+
+    // সাউন্ড ইফেক্ট (Web Audio API)
+    const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+    
+    function playSound(type) {
+        const oscillator = audioContext.createOscillator();
+        const gainNode = audioContext.createGain();
+        
+        oscillator.connect(gainNode);
+        gainNode.connect(audioContext.destination);
+        
+        if(type === 'goal') {
+            oscillator.frequency.setValueAtTime(523.25, audioContext.currentTime); // C5
+            oscillator.frequency.setValueAtTime(659.25, audioContext.currentTime + 0.1); // E5
+            oscillator.frequency.setValueAtTime(783.99, audioContext.currentTime + 0.2); // G5
+            gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+            gainNode.gain.exponentialDecayTo = 0.01;
+            oscillator.start(audioContext.currentTime);
+            oscillator.stop(audioContext.currentTime + 0.4);
+        } else if(type === 'miss') {
+            oscillator.frequency.setValueAtTime(200, audioContext.currentTime);
+            oscillator.frequency.setValueAtTime(150, audioContext.currentTime + 0.1);
+            gainNode.gain.setValueAtTime(0.2, audioContext.currentTime);
+            oscillator.start(audioContext.currentTime);
+            oscillator.stop(audioContext.currentTime + 0.3);
+        } else if(type === 'achievement') {
+            oscillator.frequency.setValueAtTime(523.25, audioContext.currentTime);
+            oscillator.frequency.setValueAtTime(659.25, audioContext.currentTime + 0.15);
+            oscillator.frequency.setValueAtTime(783.99, audioContext.currentTime + 0.3);
+            oscillator.frequency.setValueAtTime(1046.50, audioContext.currentTime + 0.45);
+            gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+            oscillator.start(audioContext.currentTime);
+            oscillator.stop(audioContext.currentTime + 0.6);
+        }
+    }
+
+    function playGoalSound() { playSound('goal'); }
+    function playMissSound() { playSound('miss'); }
+    function playAchievementSound() { playSound('achievement'); }
+
+    // কনফেটি ইফেক্ট
+    function createConfetti() {
+        const colors = ['#10b981', '#fbbf24', '#ef4444', '#3b82f6', '#8b5cf6'];
+        for(let i = 0; i < 50; i++) {
+            const confetti = document.createElement('div');
+            confetti.className = 'confetti';
+            confetti.style.left = Math.random() * 100 + 'vw';
+            confetti.style.top = '-10px';
+            confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+            confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+            document.body.appendChild(confetti);
+            
+            const animation = confetti.animate([
+                { transform: 'translateY(0) rotate(0deg)', opacity: 1 },
+                { transform: `translateY(100vh) rotate(${Math.random() * 720}deg)`, opacity: 0 }
+            ], {
+                duration: 2000 + Math.random() * 2000,
+                easing: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)'
+            });
+            
+            animation.onfinish = () => confetti.remove();
+        }
+    }
+
+    // ডিফিকাল্টি সেট
+    function setDifficulty(diff) {
+        currentDifficulty = diff;
+        document.querySelectorAll('.diff-btn').forEach(btn => btn.classList.remove('active'));
+        document.querySelector(`.diff-btn.${diff}`).classList.add('active');
+        
+        const diffNames = { easy: 'সহজ', medium: 'মাঝারি', hard: 'কঠিন', insane: 'পাগল' };
+        document.getElementById('difficulty-text').innerText = diffNames[diff];
+    }
+
+    // স্ট্রিক আপডেট
+    function updateStreak(won) {
+        if(won) {
+            currentStreak++;
+            if(currentStreak > bestStreak) {
+                bestStreak = currentStreak;
+            }
+            document.getElementById('streak-display').style.display = 'inline-block';
+            document.getElementById('streak-display').innerText = `🔥 স্ট্রিক: ${currentStreak}`;
+            
+            // স্ট্রিক অ্যাচিভমেন্ট
+            if(currentStreak >= 3) unlockAchievement('streak3');
+            if(currentStreak >= 5) unlockAchievement('streak5');
+        } else {
+            currentStreak = 0;
+            document.getElementById('streak-display').style.display = 'none';
+        }
+    }
+
+    // লাইভ স্কোরবোর্ড সিস্টেম
+    function loadLiveScores() {
+        const scores = JSON.parse(localStorage.getItem('fifaLiveScores') || '[]');
+        displayLiveScores(scores);
+    }
+
+    function displayLiveScores(scores) {
+        const createList = document.getElementById('live-scores-list');
+        const playList = document.getElementById('live-scores-play-list');
+        
+        if(!scores || scores.length === 0) {
+            const emptyHtml = '<div class="empty-scores">এখনো কেউ খেলেনি...</div>';
+            if(createList) createList.innerHTML = emptyHtml;
+            if(playList) playList.innerHTML = emptyHtml;
+            return;
+        }
+        
+        // সর্বশেষ ১০টি স্কোর দেখানো
+        const recentScores = scores.slice(-10).reverse();
+        
+        let html = '';
+        recentScores.forEach(score => {
+            const timeAgo = getTimeAgo(score.timestamp);
+            const winClass = score.won ? 'win' : 'lose';
+            const resultText = score.won ? `${score.score} গোল! 🏆` : `${score.score} গোল 😢`;
+            const resultClass = score.won ? 'win' : 'lose';
+            
+            // চ্যালেঞ্জার নাম আছে কিনা চেক
+            const hasChallenger = score.challengerName && score.challengerName !== 'Unknown';
+            const playerDisplay = hasChallenger 
+                ? `${score.playerName} vs ${score.challengerName}`
+                : `${score.playerName} (${score.team})`;
+            
+            html += `
+                <div class="score-entry ${winClass}">
+                    <div>
+                        <div class="score-player">${playerDisplay}</div>
+                        <div class="score-time">${timeAgo}</div>
+                    </div>
+                    <div class="score-result ${resultClass}">${resultText}</div>
+                </div>
+            `;
+        });
+        
+        if(createList) createList.innerHTML = html;
+        if(playList) playList.innerHTML = html;
+    }
+
+    function addLiveScore(playerName, team, score, won, difficulty) {
+        const scores = JSON.parse(localStorage.getItem('fifaLiveScores') || '[]');
+        
+        const challengerName = localStorage.getItem('fifaChallengerName') || 'Unknown';
+        const challengerTeam = localStorage.getItem('fifaChallengerTeam') || 'Unknown';
+        
+        const newScore = {
+            playerName,
+            team,
+            challengerName,
+            challengerTeam,
+            score,
+            won,
+            difficulty,
+            timestamp: Date.now()
+        };
+        
+        scores.push(newScore);
+        
+        // সর্বোচ্চ ৫০টি স্কোর রাখা
+        if(scores.length > 50) {
+            scores.shift();
+        }
+        
+        localStorage.setItem('fifaLiveScores', JSON.stringify(scores));
+        
+        // অন্য ট্যাবে আপডেট ট্রিগার
+        localStorage.setItem('fifaLiveScoresUpdate', Date.now());
+    }
+
+    function getTimeAgo(timestamp) {
+        const seconds = Math.floor((Date.now() - timestamp) / 1000);
+        
+        if(seconds < 60) return 'এই মুহূর্তে';
+        if(seconds < 3600) return `${Math.floor(seconds / 60)} মিনিট আগে`;
+        if(seconds < 86400) return `${Math.floor(seconds / 3600)} ঘন্টা আগে`;
+        return `${Math.floor(seconds / 86400)} দিন আগে`;
+    }
+
+    // localStorage চেঞ্জ লিসেনার
+    window.addEventListener('storage', (e) => {
+        if(e.key === 'fifaLiveScores' || e.key === 'fifaLiveScoresUpdate') {
+            loadLiveScores();
+        }
+    });
+
+    if(sender && team) {
+        // যদি লিংকে প্যারামিটার থাকে, তবে খেলার স্ক্রিন দেখাবে
+        document.getElementById('create-view').classList.add('hidden');
+        document.getElementById('play-view').classList.remove('hidden');
+        document.getElementById('challenge-text').innerHTML = `🔥 <b>${sender}</b> (${team} ফ্যান) আপনাকে চ্যালেঞ্জ করেছে! সাহস থাকলে গোল দিয়ে দেখান!`;
+        
+        // ডিফিকাল্টি সেট
+        if(difficultyParam) {
+            setDifficulty(difficultyParam);
+        }
+        
+        // স্ট্যাটস লোড
+        loadStats();
+        
+        // লাইভ স্কোর লোড
+        loadLiveScores();
+        
+        // চ্যালেঞ্জার নাম সেভ
+        localStorage.setItem('fifaChallengerName', sender);
+        localStorage.setItem('fifaChallengerTeam', team);
+        
+        // গেম এরিয়া লুকানো (নাম ইনপুট দেখানোর জন্য)
+        document.getElementById('game-area').classList.add('hidden');
+    } else {
+        // ক্রিয়েট ভিউতে স্ট্যাটস লোড
+        loadStats();
+        document.getElementById('player-stats').style.display = 'block';
+        
+        // লাইভ স্কোর লোড
+        loadLiveScores();
+    }
+
+    // প্লেয়ার নাম ইনপুট থেকে খেলা শুরু
+    function startPlaying() {
+        const playerName = document.getElementById('playerNameInput').value.trim();
+        
+        if(!playerName) {
+            alert("দয়া করে আপনার নাম লিখুন!");
+            return;
+        }
+        
+        currentPlayerName = playerName;
+        currentPlayerTeam = team || 'Unknown';
+        
+        // প্লেয়ার নাম সেভ
+        localStorage.setItem('fifaPlayerName', playerName);
+        localStorage.setItem('fifaPlayerTeam', currentPlayerTeam);
+        
+        // নাম ইনপুট সেকশন লুকানো
+        document.getElementById('player-name-section').classList.add('hidden');
+        
+        // গেম এরিয়া দেখানো
+        document.getElementById('game-area').classList.remove('hidden');
+        
+        startRound();
+    }
+
+    // লিংক জেনারেট করার ফাংশন
+    function generateLink() {
+        const name = document.getElementById('senderName').value.trim();
+        const selectedTeam = document.getElementById('senderTeam').value;
+        let troll = document.getElementById('trollMsg').value.trim();
+        
+        if(!name) {
+            alert("দয়া করে আপনার নাম লিখুন!");
+            return;
+        }
+        if(!troll) troll = "বল মারতে পারিস না, আসছিস ফুটবল খেলতে! 😂";
+
+        // প্লেয়ার নাম সেভ
+        currentPlayerName = name;
+        currentPlayerTeam = selectedTeam;
+        localStorage.setItem('fifaPlayerName', name);
+        localStorage.setItem('fifaPlayerTeam', selectedTeam);
+
+        const baseUrl = window.location.href.split('?')[0];
+        const finalUrl = `${baseUrl}?from=${encodeURIComponent(name)}&team=${encodeURIComponent(selectedTeam)}&msg=${encodeURIComponent(troll)}&difficulty=${currentDifficulty}`;
+        
+        document.getElementById('shareUrl').innerText = finalUrl;
+        document.getElementById('link-result').classList.remove('hidden');
+    }
+
+    function copyLink() {
+        const text = document.getElementById('shareUrl').innerText;
+        navigator.clipboard.writeText(text).then(() => {
+            alert("লিংক কপি হয়েছে! এবার বন্ধুদের ইনবক্সে বা গ্রুপে পাঠিয়ে দিন।");
+        });
+    }
+
+    // শট টাইপ সিলেক্ট
+    function selectShotType(type) {
+        selectedShotType = type;
+        document.querySelectorAll('.shot-btn-small').forEach(btn => btn.classList.remove('active'));
+        document.getElementById(`btn-${type}`).classList.add('active');
+        
+        // পাওয়ার জোন পজিশন পরিবর্তন
+        const powerZone = document.getElementById('power-zone');
+        if(type === 'normal') {
+            powerZone.style.left = '40%';
+            powerZone.style.width = '20%';
+        } else if(type === 'power') {
+            powerZone.style.left = '70%';
+            powerZone.style.width = '15%';
+        } else if(type === 'curve') {
+            powerZone.style.left = '20%';
+            powerZone.style.width = '25%';
+        }
+    }
+
+    // নতুন রাউন্ড শুরু
+    function startRound() {
+        if(currentRound > totalRounds) {
+            endGame();
+            return;
+        }
+
+        gameActive = true;
+        timeLeft = 5;
+        powerLevel = 0;
+        powerDirection = 1;
+        
+        document.getElementById('round-text').innerText = `রাউন্ড ${currentRound}/${totalRounds}`;
+        document.getElementById('controls').classList.remove('hidden');
+        document.getElementById('shot-type-selector').classList.remove('hidden');
+        document.getElementById('result-box').classList.add('hidden');
+        document.getElementById('keeper').style.left = '45%';
+        document.getElementById('keeper').style.opacity = '1';
+        document.getElementById('ball').style.opacity = '0';
+        document.getElementById('keeper-reaction').style.opacity = '0';
+        
+        // টাইমার শুরু
+        startTimer();
+        // পাওয়ার মিটার শুরু
+        startPowerMeter();
+    }
+
+    // পাওয়ার মিটার
+    function startPowerMeter() {
+        const powerFill = document.getElementById('power-fill');
+        powerFill.style.width = '0%';
+        
+        if(powerInterval) clearInterval(powerInterval);
+        
+        powerInterval = setInterval(() => {
+            powerLevel += powerDirection * 5;
+            
+            if(powerLevel >= 100) {
+                powerLevel = 100;
+                powerDirection = -1;
+            } else if(powerLevel <= 0) {
+                powerLevel = 0;
+                powerDirection = 1;
+            }
+            
+            powerFill.style.width = powerLevel + '%';
+        }, 20);
+    }
+
+    // টাইমার ফাংশন
+    function startTimer() {
+        const timerFill = document.getElementById('timer-fill');
+        timerFill.style.width = '100%';
+        
+        if(timerInterval) clearInterval(timerInterval);
+        
+        timerInterval = setInterval(() => {
+            timeLeft -= 0.1;
+            const percentage = (timeLeft / 5) * 100;
+            timerFill.style.width = percentage + '%';
+            
+            // টাইমার কমে গেলে লাল হবে
+            if(percentage < 30) {
+                timerFill.style.background = 'linear-gradient(90deg, #ef4444, #f87171)';
+            } else {
+                timerFill.style.background = 'linear-gradient(90deg, #10b981, #34d399)';
+            }
+            
+            if(timeLeft <= 0) {
+                clearInterval(timerInterval);
+                timeOut();
+            }
+        }, 100);
+    }
+
+    // টাইম আউট হলে
+    function timeOut() {
+        if(!gameActive) return;
+        gameActive = false;
+        
+        // অটোমেটিক র্যান্ডম শট
+        const directions = ['left', 'center', 'right'];
+        const randomDirection = directions[Math.floor(Math.random() * directions.length)];
+        shoot(randomDirection, true);
+    }
+
+    // গোলকিপার AI - স্মার্ট ডিসিশন (ডিফিকাল্টি ভিত্তিক)
+    function getKeeperDecision(playerDirection, shotType, power) {
+        const directions = ['left', 'center', 'right'];
+        const settings = difficultySettings[currentDifficulty];
+        
+        // গোলকিপার প্যাটার্ন লার্নিং
+        keeperPattern.push(playerDirection);
+        if(keeperPattern.length > 3) keeperPattern.shift();
+        
+        // পাওয়ার শট হলে গোলকিপার কম সফল হবে (ডিফিকাল্টি ভিত্তিক)
+        if(shotType === 'power' && power > 70) {
+            if(Math.random() < settings.powerShotBonus) {
+                const wrongDirections = directions.filter(d => d !== playerDirection);
+                return wrongDirections[Math.floor(Math.random() * wrongDirections.length)];
+            }
+        }
+        
+        // কার্ভ শট হলে গোলকিপার কনফিউজড (ডিফিকাল্টি ভিত্তিক)
+        if(shotType === 'curve' && power > 50) {
+            if(Math.random() < settings.curveShotBonus) {
+                const wrongDirections = directions.filter(d => d !== playerDirection);
+                return wrongDirections[Math.floor(Math.random() * wrongDirections.length)];
+            }
+        }
+        
+        // প্যাটার্ন প্রেডিকশন - ইউজার যদি একই দিকে শট মারে (ডিফিকাল্টি ভিত্তিক)
+        if(keeperPattern.length >= 2 && keeperPattern[keeperPattern.length-1] === keeperPattern[keeperPattern.length-2]) {
+            if(Math.random() < settings.keeperPrediction) {
+                return playerDirection;
+            }
+        }
+        
+        // নরমাল র্যান্ডম
+        return directions[Math.floor(Math.random() * directions.length)];
+    }
+
+    // পারফেক্ট টাইমিং চেক
+    function isPerfectTiming(shotType, power) {
+        if(shotType === 'normal') return power >= 35 && power <= 55;
+        if(shotType === 'power') return power >= 65 && power <= 85;
+        if(shotType === 'curve') return power >= 15 && power <= 45;
+        return false;
+    }
+
+    // শট নেওয়া
+    function shoot(playerDirection, isAuto = false) {
+        if(!gameActive) return;
+        gameActive = false;
+        
+        if(timerInterval) clearInterval(timerInterval);
+        if(powerInterval) clearInterval(powerInterval);
+        
+        const directions = ['left', 'center', 'right'];
+        const perfectTiming = isPerfectTiming(selectedShotType, powerLevel);
+        
+        // গোলকিপার ডিসিশন
+        let keeperDirection = getKeeperDecision(playerDirection, selectedShotType, powerLevel);
+        
+        // পারফেক্ট টাইমিং হলে গোলকিপার আরও কনফিউজড
+        if(perfectTiming && Math.random() < 0.6) {
+            const wrongDirections = directions.filter(d => d !== playerDirection);
+            keeperDirection = wrongDirections[Math.floor(Math.random() * wrongDirections.length)];
+        }
+        
+        const keeperEl = document.getElementById('keeper');
+        if(keeperDirection === 'left') keeperEl.style.left = '25%';
+        if(keeperDirection === 'center') keeperEl.style.left = '45%';
+        if(keeperDirection === 'right') keeperEl.style.left = '65%';
+
+        // বল অ্যানিমেশন
+        const ball = document.getElementById('ball');
+        ball.style.opacity = '1';
+        ball.style.bottom = '20px';
+        ball.style.left = '50%';
+        
+        // শট টাইপ অনুযায়ী বল ইফেক্ট
+        if(selectedShotType === 'power') {
+            ball.style.boxShadow = '0 0 20px rgba(239, 68, 68, 0.8)';
+        } else if(selectedShotType === 'curve') {
+            ball.style.boxShadow = '0 0 20px rgba(59, 130, 246, 0.8)';
+        } else {
+            ball.style.boxShadow = '0 0 10px rgba(255,255,255,0.5)';
+        }
+        
+        setTimeout(() => {
+            let targetLeft = '50%';
+            if(playerDirection === 'left') targetLeft = '30%';
+            else if(playerDirection === 'center') targetLeft = '50%';
+            else targetLeft = '70%';
+            
+            ball.style.left = targetLeft;
+            ball.style.bottom = '100px';
+            
+            // কার্ভ শট হলে অতিরিক্ত অ্যানিমেশন
+            if(selectedShotType === 'curve') {
+                setTimeout(() => {
+                    ball.style.transform = 'rotate(360deg)';
+                }, 50);
+            }
+        }, 20);
+
+        document.getElementById('controls').classList.add('hidden');
+        document.getElementById('shot-type-selector').classList.add('hidden');
+        const resultBox = document.getElementById('result-box');
+        resultBox.classList.remove('hidden');
+
+        // ট্রোল মেমে ডাটাবেজ
+        const winMemes = [
+            "⚽ GOALLL!! আপনি জিতেছেন! বন্ধুর মুখ চুন হয়ে গেছে! 😎",
+            "উফফ! বুলেট শট! গোলকিপার পাত্তাই পায়নি! 🚀",
+            "মেসি স্টাইলে গোল! বন্ধু এখন হাসপাতালে! 🏥😂",
+            "সুপার শট! গোলকিপার কোথায় গেল বুঝলো না! 🤯",
+            "🔥 পারফেক্ট টাইমিং! এটাই তোমার ক্লাস! 🏆"
+        ];
+
+        const loseMemes = [
+            "❌ SAVED!! গোলকিপার বল ধরে ফেলেছে!",
+            "💥 ব্লকড!! গোলকিপার দেড়ি করেনি!",
+            "🧤 ধরে ফেললো! এটাই তোমার লেভেল!",
+            "😢 মিস! গোলকিপার হাসছে!",
+            "🤦 টাইমিং মিস! আরেকবার চেষ্টা করো!"
+        ];
+
+        if(playerDirection === keeperDirection) {
+            // গোলকিপার বল ঠেকিয়ে দিয়েছে (ইউজার হেরেছে = ট্রোল সাকসেস)
+            keeperScore++;
+            comboCount = 0;
+            totalShots++;
+            updateStreak(false);
+            
+            document.getElementById('keeper-score').innerText = keeperScore;
+            resultBox.style.background = "rgba(239, 68, 68, 0.2)";
+            resultBox.style.color = "#ef4444";
+            
+            // গোলকিপার রিয়্যাকশন
+            showKeeperReaction('😎');
+            
+            // সাউন্ড ইফেক্ট
+            playMissSound();
+            
+            const randomLose = loseMemes[Math.floor(Math.random() * loseMemes.length)];
+            let timingText = isAuto ? " (টাইম আউট!)" : (perfectTiming ? " (টাইমিং ভালো ছিল!)" : "");
+            resultBox.innerHTML = `${randomLose}${timingText}<br><br><span style="font-size:1.4rem; color:white;">"${msg || 'বল মারতে পারিস না, আসছিস ফুটবল খেলতে! 😂'}"</span>`;
+            
+            // শেক অ্যানিমেশন
+            document.querySelector('.container').classList.add('shake');
+            setTimeout(() => document.querySelector('.container').classList.remove('shake'), 200);
+            
+            // স্ট্যাটস সেভ
+            saveStats();
+        } else {
+            // গোল হয়েছে
+            playerScore++;
+            comboCount++;
+            totalGoals++;
+            totalShots++;
+            updateStreak(true);
+            
+            // শট টাইপ ট্র্যাকিং
+            if(selectedShotType === 'power') {
+                powerShotGoals++;
+                if(powerShotGoals >= 5) unlockAchievement('powerMaster');
+            }
+            if(selectedShotType === 'curve') {
+                curveShotGoals++;
+                if(curveShotGoals >= 5) unlockAchievement('curveKing');
+            }
+            
+            // প্রথম গোল অ্যাচিভমেন্ট
+            if(totalGoals === 1) unlockAchievement('firstGoal');
+            
+            document.getElementById('player-score').innerText = playerScore;
+            resultBox.style.background = "rgba(16, 185, 129, 0.2)";
+            resultBox.style.color = "#10b981";
+            
+            // কম্বো টেক্সট
+            if(comboCount >= 2) {
+                showCombo(comboCount);
+            }
+            
+            // গোলকিপার রিয়্যাকশন
+            showKeeperReaction('😱');
+            
+            // সাউন্ড ইফেক্ট ও কনফেটি
+            playGoalSound();
+            createConfetti();
+            
+            let winText = winMemes[Math.floor(Math.random() * winMemes.length)];
+            if(perfectTiming) winText = "🌟 PERFECT SHOT! টাইমিং দারুণ ছিল! 🏆";
+            if(selectedShotType === 'power') winText = "🔥 POWER SHOT! গোলকিপার দেখেই পালিয়েছে! 💨";
+            if(selectedShotType === 'curve') winText = "🌀 CURVE SHOT! ম্যাজিক! গোলকিপার বোর্ড হয়ে গেছে! 🤯";
+            
+            resultBox.innerHTML = winText;
+            
+            // সেলিব্রেট অ্যানিমেশন
+            document.querySelector('.container').classList.add('celebrate');
+            setTimeout(() => document.querySelector('.container').classList.remove('celebrate'), 800);
+            
+            // স্ট্যাটস সেভ
+            saveStats();
+        }
+
+        // পরের রাউন্ডে যাওয়া
+        setTimeout(() => {
+            currentRound++;
+            startRound();
+        }, 1200);
+    }
+
+    // গোলকিপার রিয়্যাকশন দেখানো
+    function showKeeperReaction(emoji) {
+        const reaction = document.getElementById('keeper-reaction');
+        reaction.innerText = emoji;
+        reaction.style.opacity = '1';
+        setTimeout(() => {
+            reaction.style.opacity = '0';
+        }, 800);
+    }
+
+    // কম্বো দেখানো
+    function showCombo(count) {
+        const comboText = document.getElementById('combo-text');
+        comboText.innerText = `${count}x COMBO!`;
+        comboText.classList.remove('combo-show');
+        void comboText.offsetWidth; // Trigger reflow
+        comboText.classList.add('combo-show');
+    }
+
+    // গেম শেষ
+    function endGame() {
+        document.getElementById('controls').classList.add('hidden');
+        document.getElementById('shot-type-selector').classList.add('hidden');
+        document.getElementById('result-box').classList.add('hidden');
+        document.getElementById('round-text').classList.add('hidden');
+        document.getElementById('timer-fill').style.width = '0%';
+        document.getElementById('power-fill').style.width = '0%';
+        
+        const finalResult = document.getElementById('final-result');
+        const finalMeme = document.getElementById('final-meme');
+        finalResult.classList.remove('hidden');
+        document.getElementById('remake-btn').classList.remove('hidden');
+
+        const won = playerScore > keeperScore;
+        
+        // লাইভ স্কোরবোর্ডে স্কোর যোগ
+        const playerName = currentPlayerName || sender || 'Anonymous';
+        const playerTeam = currentPlayerTeam || team || 'Unknown';
+        addLiveScore(playerName, playerTeam, playerScore, won, currentDifficulty);
+
+        let resultText = '';
+        if(won) {
+            totalWins++;
+            
+            // অ্যাচিভমেন্ট চেক
+            if(playerScore === 5) unlockAchievement('perfectGame');
+            if(currentDifficulty === 'hard') unlockAchievement('hardModeWin');
+            if(currentDifficulty === 'insane') unlockAchievement('insaneModeWin');
+            
+            let bonus = comboCount >= 3 ? " সাথে কিলার কম্বো! 🔥" : "";
+            resultText = `🏆 আপনি জিতেছেন! ${playerScore}-${keeperScore}${bonus}<br><br>বন্ধুর মুখের হাসি মুছে গেছে! এখন তার পালা! 😎`;
+            finalMeme.style.background = "rgba(16, 185, 129, 0.2)";
+            finalMeme.style.color = "#10b981";
+            
+            // কনফেটি ও সাউন্ড
+            createConfetti();
+            playGoalSound();
+        } else if(keeperScore > playerScore) {
+            resultText = `😢 আপনি হেরেছেন! ${playerScore}-${keeperScore}<br><br><span style="font-size:1.3rem; color:white;">"${msg || 'বল মারতে পারিস না, আসছিস ফুটবল খেলতে! 😂'}"</span>`;
+            finalMeme.style.background = "rgba(239, 68, 68, 0.2)";
+            finalMeme.style.color = "#ef4444";
+            playMissSound();
+        } else {
+            resultText = `🤝 ড্র! ${playerScore}-${keeperScore}<br><br>দুজনেই ভালো খেলেছে! আবার খেলুন!`;
+            finalMeme.style.background = "rgba(251, 191, 36, 0.2)";
+            finalMeme.style.color = "#fbbf24";
+        }
+        
+        finalMeme.innerHTML = resultText;
+        saveStats();
+        updateStatsDisplay();
+    }
+
+    // রেজাল্ট শেয়ার
+    function shareResult() {
+        const diffNames = { easy: 'সহজ', medium: 'মাঝারি', hard: 'কঠিন', insane: 'পাগল' };
+        const accuracy = totalShots > 0 ? Math.round((totalGoals / totalShots) * 100) : 0;
+        
+        let resultText = '';
+        if(playerScore > keeperScore) {
+            resultText = `🏆 আমি ${sender}-এর চ্যালেঞ্জ জিতে গেছি!\n\n`;
+            resultText += `⚽ স্কোর: ${playerScore}-${keeperScore}\n`;
+            resultText += `🔥 ডিফিকাল্টি: ${diffNames[currentDifficulty]}\n`;
+            resultText += `🎯 আমার সঠিকতা: ${accuracy}%\n`;
+            resultText += `🏆 মোট জয়: ${totalWins}\n`;
+            resultText += `🔥 সেরা স্ট্রিক: ${bestStreak}\n`;
+            resultText += `😎 তুমিও পারবে? চ্যালেঞ্জ নাও!`;
+        } else {
+            resultText = `😢 আমি ${sender}-এর চ্যালেঞ্জে হেরে গেছি...\n\n`;
+            resultText += `⚽ স্কোর: ${playerScore}-${keeperScore}\n`;
+            resultText += `🔥 ডিফিকাল্টি: ${diffNames[currentDifficulty]}\n`;
+            resultText += `🎯 আমার সঠিকতা: ${accuracy}%\n`;
+            resultText += `� আবার চেষ্টা করব! এইবার জিতবই!`;
+        }
+        
+        const shareUrl = window.location.href;
+        const fullText = `${resultText}\n\n👇 খেলতে এখানে ক্লিক করো:\n${shareUrl}\n\n#FIFA2026 #PenaltyChallenge`;
+        
+        navigator.clipboard.writeText(fullText).then(() => {
+            alert("রেজাল্ট কপি হয়েছে! এবার বন্ধুদের শেয়ার করুন!");
+        });
+    }
+</script>
+
+</body>
+</html>
